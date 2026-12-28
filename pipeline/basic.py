@@ -19,24 +19,25 @@ SUMMARY_CHARS = 350
 HOT_SOURCES = 4
 
 
-def keywords(article: Article) -> set[str]:
-    words = re.findall(r"[^\W\d_]{4,}", article.title.lower())
+def keywords(text: str) -> set[str]:
+    words = re.findall(r"[^\W\d_]{4,}", text.lower())
     # Le prime quattro lettere avvicinano le forme dello stesso nome (Cuba e cubani, Finlandia e Finland).
     return {w[:4] for w in words if w not in STOPWORDS}
 
 
 def select_basic(articles: list[Article]) -> list[Story]:
-    words = {a.id: keywords(a) for a in articles}
+    words = {a.id: keywords(a.title) for a in articles}
     sources = defaultdict(set)
     for a in articles:
         for word in words[a.id]:
             sources[word].add(a.source)
     # Un nome nei titoli di molte testate segna il fatto del giorno: basta quello per riconoscerlo.
     hot = {word for word, names in sources.items() if len(names) >= HOT_SOURCES}
+    # Un titolo può dire "raid sull'Avana" senza nominare Cuba: per i nomi del giorno conta anche il sommario.
+    hot_words = {a.id: keywords(f"{a.title} {a.description}") & hot for a in articles}
 
     def same_event(a: Article, b: Article) -> bool:
-        shared = words[a.id] & words[b.id]
-        return len(shared) >= 2 or bool(shared & hot)
+        return len(words[a.id] & words[b.id]) >= 2 or bool(hot_words[a.id] & hot_words[b.id])
 
     def coverage(article: Article) -> int:
         return len({a.source for a in articles if same_event(a, article)})

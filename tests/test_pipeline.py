@@ -102,7 +102,8 @@ def test_basic_edition_uses_italian_sources_and_distinct_events():
 def test_basic_edition_merges_word_forms_and_skips_live_pages():
     items = [article(1, title="Raid sulla capitale di Cuba"), article(2, "Il Post", title="I leader cubani colti di sorpresa"),
              article(3, "AGI", title="Diretta: Cuba, le ultime notizie"), article(4, "BBC News", "en", title="Strikes on Cuba explained"),
-             article(5, "France 24", "en", title="Cuba breaks ties")]
+             article(5, "France 24", "en", title="Cuba breaks ties"), article(6, "AGI", title="Esuli in festa a Miami")]
+    items[-1].description = "Immigrati cubani in strada in Florida dopo il raid."
     assert len(basic.select_basic(items)) == 1
 
 
