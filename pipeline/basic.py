@@ -12,14 +12,17 @@ from .write import Story
 
 STOPWORDS = set("the and for with from that this after over into about dalla dalle dello della delle degli nella nelle "
                 "sulla sulle contro dopo sono stato stata anche oltre come says said will have has are was were "
-                "attacco attacchi attack attacks guerra morti presidente president prima nuovo governo".split())
+                "attacco attacchi attack attacks guerra morti presidente president presidenziali presidential "
+                "prima nuovo governo leader ministro minister".split())
+LIVE = re.compile(r"\b(diretta|live|replay)\b|/maratona/", re.IGNORECASE)
+SUMMARY_CHARS = 350
 HOT_SOURCES = 4
 
 
 def keywords(article: Article) -> set[str]:
     words = re.findall(r"[^\W\d_]{4,}", article.title.lower())
-    # Le prime cinque lettere avvicinano i nomi italiani e inglesi (Bangladesh, Serbia, Finlandia e Finland).
-    return {w[:5] for w in words if w not in STOPWORDS}
+    # Le prime quattro lettere avvicinano le forme dello stesso nome (Cuba e cubani, Finlandia e Finland).
+    return {w[:4] for w in words if w not in STOPWORDS}
 
 
 def select_basic(articles: list[Article]) -> list[Story]:
@@ -38,7 +41,8 @@ def select_basic(articles: list[Article]) -> list[Story]:
     def coverage(article: Article) -> int:
         return len({a.source for a in articles if same_event(a, article)})
 
-    candidates = [a for a in articles if a.lang == "it" and len(a.description) >= 40]
+    candidates = [a for a in articles if a.lang == "it" and len(a.description) >= 40
+                  and not LIVE.search(f"{a.title} {a.url}")]
     candidates.sort(key=lambda a: (coverage(a), len(a.description) >= 150, a.published), reverse=True)
     chosen: list[Article] = []
     for article in candidates:
@@ -46,8 +50,18 @@ def select_basic(articles: list[Article]) -> list[Story]:
             chosen.append(article)
         if len(chosen) == config.STORY_COUNT:
             break
-    return [Story(a.title, a.description, f"{sentence(a.title)} {sentence(a.description)} Lo riporta {a.source}.", [a])
+    return [Story(a.title, shorten(a), f"{sentence(a.title)} {sentence(shorten(a))} Lo riporta {a.source}.", [a])
             for a in chosen]
+
+
+def shorten(article: Article) -> str:
+    """Tiene solo frasi intere del sommario, senza la sigla iniziale della testata."""
+    text = re.sub(rf"^{re.escape(article.source)}\s*-\s*", "", article.description)
+    if len(text) <= SUMMARY_CHARS:
+        return text
+    head = text[:SUMMARY_CHARS]
+    end = max(head.rfind(mark) for mark in (". ", "! ", "? "))
+    return head[:end + 1] if end > 80 else head.rsplit(" ", 1)[0] + "…"
 
 
 def sentence(text: str) -> str:

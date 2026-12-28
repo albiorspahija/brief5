@@ -99,6 +99,20 @@ def test_basic_edition_uses_italian_sources_and_distinct_events():
     assert sum("Hokkaido" in s.title for s in stories) == 1
 
 
+def test_basic_edition_merges_word_forms_and_skips_live_pages():
+    items = [article(1, title="Raid sulla capitale di Cuba"), article(2, "Il Post", title="I leader cubani colti di sorpresa"),
+             article(3, "AGI", title="Diretta: Cuba, le ultime notizie"), article(4, "BBC News", "en", title="Strikes on Cuba explained"),
+             article(5, "France 24", "en", title="Cuba breaks ties")]
+    assert len(basic.select_basic(items)) == 1
+
+
+def test_long_summaries_end_with_a_whole_sentence():
+    a = article(1, "AGI")
+    a.description = "AGI - " + "Una frase intera di prova sul fatto del giorno. " * 12
+    text = basic.shorten(a)
+    assert text.startswith("Una frase") and text.endswith("giorno.") and len(text) <= basic.SUMMARY_CHARS
+
+
 def test_script_and_speech():
     stories = [write.Story("T", "S", f"Fatto {n}.", [article(n)]) for n in range(5)]
     parts = audio.script(stories, NOW)
