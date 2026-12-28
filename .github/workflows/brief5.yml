@@ -1,0 +1,77 @@
+name: Brief5 quotidiano
+
+on:
+  schedule:
+    # Il secondo orario è di riserva: se l'edizione di oggi è già completa non fa nulla.
+    - cron: "17 5 * * *"
+      timezone: "Europe/Rome"
+    - cron: "11 6 * * *"
+      timezone: "Europe/Rome"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "pipeline/**", "requirements.txt", ".github/workflows/brief5.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: brief5
+
+jobs:
+  edizione:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/cache@v6
+        with:
+          path: voices
+          key: voce-${{ hashFiles('pipeline/config.py') }}
+      - run: pip install -r requirements.txt
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Recupera le edizioni degli ultimi giorni
+        run: |
+          mkdir -p out
+          if git fetch --depth 1 origin edizioni; then git archive FETCH_HEAD | tar x -C out; fi
+
+      - name: Prepara l'edizione
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEF5_MODEL: ${{ vars.BRIEF5_MODEL }}
+          BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: python -m pipeline --public out --base-url "$BASE_URL"
+
+      - name: Conserva le edizioni
+        # Un solo commit, sempre riscritto: il repository non cresce con gli MP3.
+        run: |
+          cd out
+          git init -q -b edizioni
+          git add -A
+          git -c user.name="brief5" -c user.email="brief5@users.noreply.github.com" commit -qm "Edizioni recenti"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" edizioni
+          rm -rf .git
+
+      - run: cp -r site/. out/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+      - name: Tieni attivo l'orario quotidiano
+        # GitHub sospende gli orari dei repository pubblici fermi da 60 giorni.
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/brief5.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

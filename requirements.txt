@@ -1,0 +1,6 @@
+anthropic==2.25.0
+feedparser==6.0.14
+numpy==2.5.5
+pydantic==2.14.4
+sherpa-onnx==1.13.8
+trafilatura==2.4.0

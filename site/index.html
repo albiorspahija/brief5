@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brief5</title>
+<meta name="description" content="Cinque notizie dal mondo, ogni mattina.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brief5">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f3f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a24" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Brief<span>5</span></h1>
+  <p id="date" aria-live="polite"></p>
+</header>
+<p id="notice" role="status" hidden></p>
+<main id="stories" aria-label="Le cinque notizie"></main>
+<footer id="footer" hidden>
+  <a id="podcast-link" href="#">Segui il podcast in Apple Podcasts</a>
+</footer>
+<section id="player" aria-label="Podcast del giorno" hidden>
+  <button id="play" type="button" aria-label="Riproduci il podcast">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M8 5v14l11-7z"/></svg>
+  </button>
+  <div class="track">
+    <label for="seek">Il podcast di oggi</label>
+    <input id="seek" type="range" min="0" max="100" value="0" step="1">
+    <div class="times"><span id="elapsed">0:00</span><span id="total"></span></div>
+  </div>
+  <button id="rate" type="button" aria-label="Velocità di lettura: 1x">1×</button>
+  <audio id="audio" preload="none"></audio>
+</section>
+<script src="app.js" defer></script>
+</body>
+</html>
