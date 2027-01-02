@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "date": "2027-01-01",
+ "generated_at": "2027-01-01T07:03:49+01:00",
+ "mode": "basic",
+ "stories": [
+  {
+   "title": "Ucraina, droni russi su Kharkiv: ucciso un bimbo durante la tregua di Capodanno. Putin: \"V...",
+   "summary": "Un cessate il fuoco per il periodo di Capodanno tra Russia e Ucraina, mediato dagli Stati Uniti e previsto per una durata di 48 ore, è entrato in vigore alle 22 di mercoledì 30 dicembre , ora italiana. La tregua durerà fino alla stessa ora del 1 gennaio , come reso noto in precedenza dai comandi militari russo e ucraino.",
+   "url": "https://www.agi.it/estero/news/2026-12-30/russi-ucraina-tregua-capodanno-attacchi-40738090/",
+   "source": "AGI",
+   "published_at": "2026-12-31T15:57:10+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Trump, 'la famiglia Castro? Immagino che lascerà Cuba'",
+   "summary": "'Tutte le opzioni sono sul tavolo', anche l'isola liberata senza armi",
+   "url": "https://www.ansa.it/sito/notizie/mondo/americalatina/2027/01/01/trump-la-famiglia-castro-immagino-che-lascera-cuba_20494711-32b2-47e4-8b69-94e1dcbf0c95.html",
+   "source": "ANSA",
+   "published_at": "2027-01-01T03:55:13+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Xi Jinping, la \"riunificazione\" con Taiwan e il 4° mandato da presidente",
+   "summary": "Il discorso del leader cinese per la vigilia del nuovo anno, mentre Washington vara una legge contro l'importazione di auto elettriche dal colosso asiatico per 15 anni e dimezza i tempi di vendita delle armi a Taiwan",
+   "url": "https://www.rainews.it/articoli/2026/12/lappello-di-xi-jinping-a-taiwan-riunifichiamoci-e-il-congresso-vieta-auto-elettriche-per-15-anni-f2c16e68-c07a-466d-90ee-733d241d6bf9.html",
+   "source": "Rai News",
+   "published_at": "2026-12-31T16:57:00+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "\"Minacce nel condominio con coltello\", italiano ucciso dalla polizia a Berlino",
+   "summary": "Aperta un'indagine sull'accaduto. L'ambasciata italiana a Berlino sta seguendo il caso e si è attivata per fornire alla famiglia del connazionale l'assistenza necessaria",
+   "url": "https://www.rainews.it/articoli/2026/12/minacce-nel-condominio-con-coltello-italiano-ucciso-dalla-polizia-a-berlino-14ecf790-cb6c-46b6-992d-3ec64729c68e.html",
+   "source": "Rai News",
+   "published_at": "2026-12-31T16:22:00+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "L'ultimo dell'anno a Gaza, una speranza che non muore",
+   "summary": "Come altre decine di migliaia di persone, Lina vive al Cairo in fuga da bombe, fame e devastazione. I suoi parenti vivono ancora nella Striscia",
+   "url": "https://www.rainews.it/video/2026/12/ultimo-dell-anno-a-gaza-la-speranza-che-non-muore-fiorani-storia-di-lina-cairo-b48b73b0-0211-4ae9-bccb-6736633e3881.html",
+   "source": "Rai News",
+   "published_at": "2026-12-31T19:23:00+01:00",
+   "other_sources": []
+  }
+ ],
+ "podcast": {
+  "url": "audio/2027-01-01.mp3",
+  "seconds": 117,
+  "bytes": 934837
+ }
+}

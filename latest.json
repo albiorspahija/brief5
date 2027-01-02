@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "date": "2027-01-02",
+ "generated_at": "2027-01-02T06:51:21+01:00",
+ "mode": "basic",
+ "stories": [
+  {
+   "title": "Attacchi di Usa e Israele contro l'Iran: esplosioni in diverse città. Trump: \"Risposta a c...",
+   "summary": "Il presidente americano, Donald Trump , ha ordinato un nuovo attacco all'Iran. Lo riporta il New York Post, dopo le prime notizie di esplosioni a Mashaad e Teheran . Notizia confermata anche da Axios che ha riferito che Stati Uniti e ISraele hanno lanciato attacchi su più obbiettivi in Iran.",
+   "url": "https://www.agi.it/estero/news/2027-01-01/usa-iran-donald-trump-40776893/",
+   "source": "AGI",
+   "published_at": "2027-01-02T02:14:18+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Valanghe nel Kashmir indiano, il bilancio è di 72 morti e 10 dispersi",
+   "summary": "È salito a 72 morti e 10 dispersi il bilancio delle valanghe che hanno investito due remoti villaggi montani nel Kashmir indiano , dove i soccorritori proseguono la ricerca di sopravvissuti. Lo riferiscono le autorità locali.",
+   "url": "https://www.agi.it/estero/news/2027-01-01/india-valanghe-kashmir-40772993/",
+   "source": "AGI",
+   "published_at": "2027-01-01T19:24:39+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Kiev accusa Mosca: \"sei morti e 5.726 violazioni dall'inizio della tregua\"",
+   "summary": "Kiev accusa la Russia di aver violato la tregua 5.726 volte, provocando la morte di sei civili e il ferimento di altre 15 persone. Lo riferisce RBC-Ucraina, citando un rapporto dello Stato maggiore delle Forze armate ucraine aggiornato alle 8 del 1 gennaio 2027.",
+   "url": "https://www.agi.it/estero/news/2027-01-01/russia-ucraina-tregua-40764157/",
+   "source": "AGI",
+   "published_at": "2027-01-01T09:21:25+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "A Cuba poveri ma con dignità: \"Possono occuparci, ma non ci avranno mai\"",
+   "summary": "Oggi a Cuba la povertà estrema colpisce il 94% dei cittadini, e l'allarme in corso per un nuovo attacco passa in secondo piano",
+   "url": "https://www.rainews.it/video/2027/01/a-cuba-poveri-ma-con-dignita-possono-occuparci-ma-non-ci-avranno-mai--a30bbea7-757e-4ece-9a23-39079fb7b787.html",
+   "source": "Rai News",
+   "published_at": "2027-01-01T19:07:00+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Francia nella morsa della tempesta Eric tra maltempo e blackout. Attese piogge record",
+   "summary": "Venti violenti, neve, forti precipitazioni e migliaia di persone senza elettricità. La tempesta Eric si sta abbattendo sulla Francia, dove è scattata l'allerta rossa nei dipartimenti delle Landes e della Gironda, nel sud-ovest del Paese. Le raffiche di vento hanno superato in alcune zone, come in Normandia, i 130 chilometri orari.",
+   "url": "https://www.agi.it/estero/news/2027-01-01/francia-morsa-tempesta-eric-maltempo-40772112/",
+   "source": "AGI",
+   "published_at": "2027-01-01T17:24:06+01:00",
+   "other_sources": []
+  }
+ ],
+ "podcast": {
+  "url": "audio/2027-01-02.mp3",
+  "seconds": 145,
+  "bytes": 1158445
+ }
+}

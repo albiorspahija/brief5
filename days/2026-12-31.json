@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T07:09:10+01:00",
+ "mode": "basic",
+ "stories": [
+  {
+   "title": "Trump valuta nuovi attacchi contro l'Iran, Israele in allerta",
+   "summary": "Donald Trump sta valutando seriamente la ripresa degli attacchi militari su larga scala contro l'Iran, dopo settimane di crescente frustrazione per gli attacchi iraniani nello Stretto di Hormuz e la mancata risposta di Teheran alle aperture diplomatiche di Washington.",
+   "url": "https://www.agi.it/estero/news/2026-12-31/trump-nuovo-attacco-iran-israele-40744725/",
+   "source": "AGI",
+   "published_at": "2026-12-31T07:03:02+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Onu: il dissidente Ferrer denuncia il regime cubano e attacca Mosca e Pechino",
+   "summary": "In collegamento da Miami, l'ex detenuto chiede tutela dei diritti prima del diritto internazionale, mentre resta quasi unanime la condanna del raid Usa",
+   "url": "https://www.rainews.it/video/2026/12/onu-il-dissidente-ferrer-denuncia-il-regime-cubano-e-attacca-mosca-e-pechino-4b199bc1-cc50-4851-8aa0-1eb324ed53a5.html",
+   "source": "Rai News",
+   "published_at": "2026-12-30T20:23:00+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Caso Epstein, rapporto rivela abusi su almeno 9 vittime nel ranch in New Mexico",
+   "summary": "Una commissione speciale ha accertato abusi e gravi falle nelle indagini statali",
+   "url": "https://www.rainews.it/articoli/2026/12/caso-epstein-rapporto-rivela-abusi-su-almeno-9-vittime-nel-ranch-in-new-mexico-e3a69670-85a4-4237-b898-f19507ce5f18.html",
+   "source": "Rai News",
+   "published_at": "2026-12-31T05:17:00+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Fonti Kiev, 'l'esplosione nel palazzo non legata ad un attacco russo'",
+   "summary": "Lo riferisce la Kmva. Polizia, innescata da incendio in deposito batterie nel seminterrato",
+   "url": "https://www.ansa.it/sito/notizie/mondo/europa/2026/12/30/fonti-kiev-lesplosione-nel-palazzo-non-legata-ad-un-attacco-russo_9258b627-e02d-485d-8400-2700e57eaede.html",
+   "source": "ANSA",
+   "published_at": "2026-12-30T17:55:45+01:00",
+   "other_sources": []
+  },
+  {
+   "title": "Escalation di violenza in Colombia, maxi taglia sul guerrigliero più ricercato",
+   "summary": "Il governo offre fino a 2,7 milioni di euro per il leader della guerriglia Iván Márquez",
+   "url": "https://www.ansa.it/sito/notizie/mondo/americalatina/2026/12/30/escalation-di-violenza-in-colombia-maxi-taglia-sul-guerrigliero-piu-ricercato_ebb20718-2518-4c4c-a723-066155230768.html",
+   "source": "ANSA",
+   "published_at": "2026-12-30T17:37:54+01:00",
+   "other_sources": []
+  }
+ ],
+ "podcast": {
+  "url": "audio/2026-12-31.mp3",
+  "seconds": 100,
+  "bytes": 804225
+ }
+}
